@@ -1,0 +1,21 @@
+{
+ "name": "December 18",
+ "short_name": "December 18",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf7f2",
+ "theme_color": "#f3e4e8",
+ "icons": [
+  {
+   "src": "assets/home-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/home-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
