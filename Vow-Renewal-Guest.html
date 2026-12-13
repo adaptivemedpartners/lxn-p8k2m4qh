@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="description" content="" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#f3e4e8" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>December 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+  :root {
+    --blush: #f6e8ec;
+    --rose: #d4b0ba;
+    --dusty: #b88996;
+    --ink: #3d3336;
+    --muted: #7a6a6e;
+    --cream: #fbf7f2;
+    --sand: #f3ebe3;
+    --champagne: #c9b896;
+    --gold: #b8a07a;
+    --ocean: #6fa8b2;
+    --ocean-deep: #3d7a84;
+    --card: #fffdfb;
+    --line: rgba(184, 160, 122, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 0%, #f8eef1 0%, transparent 55%),
+      linear-gradient(180deg, #fbf7f2 0%, #f6e8ec 42%, #eef4f5 100%);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 0 0 max(36px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #fffaf7 0%, #fbf6f3 28%, #f7eef1 70%, #f3f7f8 100%);
+    box-shadow: 0 0 0 1px rgba(201, 184, 150, 0.18), 0 18px 50px rgba(61, 51, 54, 0.08);
+    min-height: 100vh;
+  }
+  .hero {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    height: min(62vh, 420px);
+    min-height: 300px;
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(61,51,54,0.08) 0%, rgba(61,51,54,0.05) 42%, rgba(61,51,54,0.55) 100%);
+  }
+  .hero-copy {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    padding: 28px 22px 22px;
+    text-align: center;
+    color: #fffaf7;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #f3e6c8;
+    margin: 0 0 6px;
+  }
+  .names {
+    font-family: "Great Vibes", cursive;
+    font-size: 46px;
+    line-height: 1.05;
+    margin: 0 0 6px;
+    font-weight: 400;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.28);
+  }
+  .hero-sub {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    font-style: italic;
+    margin: 0;
+    letter-spacing: 0.04em;
+    color: #fff6ee;
+  }
+  .rule {
+    width: 72px;
+    height: 1px;
+    margin: 10px auto 8px;
+    background: linear-gradient(90deg, transparent, #e8d5b0, transparent);
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--dusty);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  section {
+    padding: 18px 18px 6px;
+  }
+  h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 4px;
+    color: #4a3a3e;
+    letter-spacing: 0.01em;
+  }
+  .sec-kicker {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 14px;
+  }
+  .cards {
+    display: grid;
+    gap: 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 15px 13px;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.04);
+  }
+  .card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 550;
+    margin: 0 0 4px;
+    color: #4a3a3e;
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dusty);
+    font-weight: 700;
+    margin: 0 0 3px;
+  }
+  .card p { margin: 0; font-size: 14.5px; color: var(--ink); }
+  .card .hint { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .pin-card {
+    background: linear-gradient(165deg, #fff 0%, #f7eef1 100%);
+  }
+  .map-frame {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    height: 240px;
+    background: #e8eef0;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.05);
+  }
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(180deg, #6fa8b2 0%, #3d7a84 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 13px 16px;
+    border-radius: 999px;
+    margin: 12px 0 6px;
+    box-shadow: 0 8px 18px rgba(61, 122, 132, 0.28);
+  }
+  .addr {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    margin: 8px 0 0;
+  }
+  .prop-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .prop-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .note {
+    background: #fff8ee;
+    border: 1px solid rgba(201, 184, 150, 0.55);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: #6a5a48;
+    margin: 10px 0 0;
+  }
+  .dine-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ocean-deep);
+    background: #eef6f7;
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .bars {
+    display: grid;
+    gap: 8px;
+  }
+  .bar {
+    background: #fff;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .when { font-size: 14px; color: var(--ink); margin: 2px 0 0; }
+  .dress {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .es { font-size: 11.5px; color: #9a8b8e; font-style: italic; margin-top: 3px; }
+  .chip-row { margin-top: 8px; }
+  .chip.warn {
+    color: #7a4a2a;
+    background: #fff3e6;
+  }
+  .chip.ok {
+    color: #3d6a58;
+    background: #eaf6f0;
+  }
+  .chip.formal {
+    color: #6a3d4a;
+    background: #f8e8ee;
+  }
+  .nested {
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+  }
+  .nested .mini {
+    background: #fbf7f2;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+  .nested .mini strong { font-weight: 700; }
+  .nested .mini span { color: var(--muted); font-weight: 500; }
+
+  /* Restaurant accordions — phone-first */
+  .acc {
+    display: grid;
+    gap: 8px;
+  }
+  details.rest {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.04);
+    overflow: hidden;
+  }
+  details.rest[open] {
+    box-shadow: 0 8px 22px rgba(61, 51, 54, 0.07);
+    border-color: rgba(184, 137, 150, 0.45);
+  }
+  details.rest > summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    align-items: center;
+    padding: 12px 14px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  details.rest > summary::-webkit-details-marker { display: none; }
+  details.rest > summary .r-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 550;
+    color: #4a3a3e;
+    margin: 0;
+    line-height: 1.2;
+  }
+  details.rest > summary .r-tag {
+    grid-column: 1;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.35;
+  }
+  details.rest > summary .chev {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #f6e8ec;
+    color: var(--dusty);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  details.rest[open] > summary .chev {
+    transform: rotate(180deg);
+    background: #ead4db;
+  }
+  .rest-body {
+    padding: 0 14px 14px;
+    border-top: 1px solid rgba(184, 160, 122, 0.22);
+  }
+  .rest-body .thumb {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 12px;
+    margin: 12px 0 10px;
+    border: 1px solid var(--line);
+  }
+  .rest-body .when { margin-top: 8px; }
+  .rest-body .dress { margin-top: 8px; }
+  .rest-body .es { margin-top: 6px; }
+  .menu-note {
+    background: #fff8ee;
+    border: 1px solid rgba(201, 184, 150, 0.55);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #6a5a48;
+    margin: 10px 0 0;
+  }
+  .menu-note ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  .menu-note li { margin: 3px 0; }
+
+  .menu-drop {
+    margin-top: 12px;
+    border: 1px solid rgba(184, 160, 122, 0.35);
+    border-radius: 12px;
+    background: #fffdf9;
+    overflow: hidden;
+  }
+  .menu-drop > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 750;
+    color: var(--dusty);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .menu-drop > summary::-webkit-details-marker { display: none; }
+  .menu-drop > summary::after {
+    content: "▾";
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .menu-drop[open] > summary::after { transform: rotate(180deg); }
+  .menu-drop .menu-panel {
+    padding: 0 12px 12px;
+    border-top: 1px solid rgba(184, 160, 122, 0.22);
+  }
+  .menu-drop .menu-hint {
+    margin: 8px 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .menu-drop .menu-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #5a4a4e;
+  }
+  .menu-drop .menu-list li { margin: 3px 0; }
+  .menu-drop .course-label {
+    margin: 10px 0 4px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dusty);
+  }
+
+  /* Interactive property map + walk actions */
+
+  .prop-map-tools {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .prop-map-tools button {
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.9);
+    background: rgba(255, 253, 251, 0.95);
+    color: var(--dusty);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(61, 51, 54, 0.18);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .prop-map-tools button:active { transform: scale(0.96); }
+  .prop-map-tools button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .prop-map {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #e8eef0;
+  }
+  .prop-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+  .hotspot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #c45a7a;
+    color: #fff;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 0;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(61, 51, 54, 0.35);
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+    animation: none;
+  }
+  .hotspot.bar-pin {
+    background: #2a8a96;
+  }
+  .hotspot:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  @keyframes hotspotPulseOn {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,1), 0 0 0 5px rgba(255, 196, 64, 0.55), 0 0 12px 2px rgba(255, 170, 40, 0.4); }
+    50% { box-shadow: 0 0 0 2px rgba(255,255,255,1), 0 0 0 8px rgba(255, 196, 64, 0.28), 0 0 14px 3px rgba(255, 170, 40, 0.28); }
+  }
+  .hotspot.is-on {
+    width: 14px;
+    height: 14px;
+    font-size: 0;
+    background: radial-gradient(circle at 35% 30%, #ffe08a 0%, #ffb020 45%, #e84a80 100%);
+    border: 2px solid #fff;
+    text-shadow: none;
+    box-shadow: 0 0 0 2px rgba(255,255,255,1), 0 0 0 5px rgba(255, 196, 64, 0.55), 0 0 12px 2px rgba(255, 170, 40, 0.4);
+    animation: hotspotPulseOn 1.1s ease-in-out infinite;
+    z-index: 5;
+  }
+  .hotspot.bar-pin.is-on {
+    background: radial-gradient(circle at 35% 30%, #b8f4ff 0%, #ffb020 40%, #1f8a9a 100%);
+  }
+  .prop-map.is-zoomed {
+    overflow: hidden;
+  }
+  .prop-map.is-zoomed img,
+  .prop-map.is-zoomed .hotspot {
+    /* zoom handled via transform on .prop-map-stage */
+  }
+  .map-zoom-bar { margin: 8px 0 0; display: flex; justify-content: flex-end; }
+  .map-zoom-out-btn { width: auto !important; min-width: 0; padding: 8px 14px; font-size: 13px; }
+  .map-zoom-out-btn[hidden] { display: none !important; }
+  .prop-map-stage {
+    position: relative;
+    transform-origin: center center;
+    transition: transform 0.35s ease;
+    will-change: transform;
+  }
+  .prop-map-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+  .prop-wrap { overflow: visible; border: none; background: transparent; }
+  .picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+  .pick {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--dusty);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pick.is-on {
+    background: linear-gradient(180deg, #6fa8b2 0%, #3d7a84 100%);
+    color: #fff;
+    border-color: transparent;
+  }
+  .pick.drink.is-on {
+    background: linear-gradient(180deg, #c9a4ae 0%, #9a6f7c 100%);
+  }
+  .pin-sheet {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px 11px;
+    margin: 10px 0 0;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.05);
+  }
+  .pin-sheet[hidden] { display: none; }
+  .pin-sheet .pin-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 550;
+    margin: 0 0 2px;
+    color: #4a3a3e;
+  }
+  .pin-sheet .pin-where {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .pin-sheet .pin-dir {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .walk-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 2px;
+    align-items: center;
+  }
+  .btn.btn-sm,
+  a.btn.btn-sm {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    box-shadow: 0 6px 14px rgba(61, 122, 132, 0.22);
+  }
+  .btn-ghost {
+    appearance: none;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    color: var(--ocean-deep);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 9px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 122, 132, 0.28);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .loc-strip {
+    margin-top: 12px;
+  }
+  .loc-strip .btn { margin-top: 0; }
+  #geo-status { margin: 8px 0 0; }
+  .live-map {
+    height: 240px;
+    margin-top: 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #e8eef0;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.05);
+  }
+  .live-map[hidden] { display: none; }
+  .bar {
+    display: grid;
+    gap: 4px;
+  }
+  .bar .bar-name { font-weight: 600; }
+
+  footer {
+
+    padding: 28px 22px 10px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  footer .sig {
+    font-family: "Great Vibes", cursive;
+    font-size: 28px;
+    color: #9a6f7c;
+    margin: 0 0 4px;
+  }
+  footer .tiny { font-size: 12px; color: #9a8b8e; margin-top: 8px; }
+
+  /* Browser-style page nav for multi-page later */
+  .page-nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    margin: 0;
+    background: rgba(255, 253, 251, 0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .page-nav .pn-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--dusty);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 36px;
+  }
+  .page-nav .pn-btn:active {
+    transform: scale(0.98);
+  }
+  .page-nav .pn-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .page-nav .pn-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Map pan when zoomed */
+  .prop-map.is-zoomed {
+    touch-action: none;
+    cursor: grab;
+  }
+  .prop-map.is-zoomed.is-panning {
+    cursor: grabbing;
+  }
+  .prop-map.is-zoomed .prop-map-stage {
+    transition: none; /* snappy while dragging; applyMapTransform restores ease when idle */
+  }
+  .prop-map.is-zoomed:not(.is-panning) .prop-map-stage {
+    transition: transform 0.35s ease;
+  }
+
+  /* Top-level view tabs (under Back/Forward) */
+  .view-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px 8px;
+    margin: 0;
+    background: rgba(255, 250, 247, 0.94);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 52px;
+    z-index: 35;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .view-tabs button {
+    appearance: none;
+    flex: 1 1 0;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--dusty);
+    border-radius: 999px;
+    padding: 9px 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 40px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .view-tabs button.is-on {
+    background: linear-gradient(180deg, #f3e4e8 0%, #e8d0d8 100%);
+    color: #5a3e48;
+    border-color: rgba(184, 137, 150, 0.55);
+    box-shadow: 0 4px 12px rgba(184, 137, 150, 0.22);
+  }
+  .view-panel[hidden] { display: none !important; }
+
+  /* Guests & arrivals */
+  .draft-note {
+    background: #fff8ee;
+    border: 1px solid rgba(201, 184, 150, 0.55);
+    border-radius: 14px;
+    padding: 10px 13px;
+    font-size: 12.5px;
+    color: #6a5a48;
+    margin: 0 0 14px;
+  }
+  .guest-group {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px 12px;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.04);
+    margin-bottom: 10px;
+  }
+  .guest-group .g-num {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dusty);
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .guest-group h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 550;
+    margin: 0 0 8px;
+    color: #4a3a3e;
+  }
+  .guest-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .guest-chips span {
+    display: inline-block;
+    background: linear-gradient(180deg, #fff 0%, #f7eef1 100%);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .guest-chips .note-chip {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 12.5px;
+    background: #fff8ee;
+  }
+  .arrive-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 6px 18px rgba(61, 51, 54, 0.04);
+  }
+  .arrive-card .a-who {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    font-weight: 550;
+    margin: 0 0 6px;
+    color: #4a3a3e;
+  }
+  .arrive-card .a-row {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin: 0 0 3px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .arrive-card .a-row .tag {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ocean-deep);
+    background: rgba(111, 168, 178, 0.15);
+    border-radius: 6px;
+    padding: 2px 7px;
+    margin-top: 1px;
+  }
+  .arrive-card .a-row .tag.out {
+    color: #8a5a6a;
+    background: rgba(212, 176, 186, 0.28);
+  }
+  .arrive-card .a-row .tag.open {
+    color: #6a5a48;
+    background: rgba(201, 184, 150, 0.28);
+  }
+  .arrive-card .a-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+  .subhead-split {
+    margin: 22px 0 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="page-nav" role="navigation" aria-label="Page">
+      <button type="button" class="pn-btn" id="nav-back" aria-label="Go back">← Back</button>
+      <span class="pn-label">Pages</span>
+      <button type="button" class="pn-btn" id="nav-forward" aria-label="Go forward">Forward →</button>
+    </div>
+
+    <div class="view-tabs" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" class="is-on">Main</button>
+      <button type="button" role="tab" id="tab-guests" aria-controls="panel-guests" aria-selected="false">Guests</button>
+      <button type="button" role="tab" id="tab-times" aria-controls="panel-times" aria-selected="false">Event times</button>
+    </div>
+
+    <div id="panel-main" class="view-panel" role="tabpanel" aria-labelledby="tab-main">
+    <header class="hero">
+      <img src="assets/hero-vow-renewal.jpg" alt="Erica and Mike Freeman with family on the beach" />
+      <div class="hero-copy">
+        <p class="eyebrow">A small weekend by the sea</p>
+        <h1 class="names">Erica &amp; Mike</h1>
+        <div class="rule"></div>
+        <p class="hero-sub">vow renewal · December 18, 2026</p>
+      </div>
+    </header>
+
+    <nav aria-label="On this page">
+      <a href="#basics">Basics</a>
+      <a href="#where">Where we are</a>
+      <a href="#property">Property map</a>
+      <a href="#dining">Dining</a>
+    </nav>
+
+    <section id="basics">
+      <p class="sec-kicker">Weekend basics</p>
+      <h2>What to know</h2>
+      <p class="lead">A quiet, pretty day with about 27 of us. Soft pinks and champagne — not a loud party look.</p>
+      <div class="cards">
+        <article class="card pin-card">
+          <p class="label">What to wear</p>
+          <h3>Ceremony look</h3>
+          <p>Girls: <strong>black knee-length or longer dresses</strong>.</p>
+          <p style="margin-top:10px">Men: <strong>black polo</strong> or <strong>black button-up</strong> (full button-up) — those are the only two shirt options.</p>
+          <p style="margin-top:10px">Pants / bottoms:
+            <span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle;margin-left:2px">
+              <span aria-hidden="true" title="#EFE6D4" style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#EFE6D4;border:1px solid rgba(61,51,54,0.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.5)"></span>
+              <span class="hint" style="margin:0">light linen / sand (very light beige) · #EFE6D4</span>
+            </span>
+          </p>
+        </article>
+        <article class="card">
+          <p class="label">Date</p>
+          <h3>Friday, December 18, 2026</h3>
+        </article>
+        <article class="card">
+          <p class="label">Resort</p>
+          <h3>Marina El Cid Spa &amp; Beach Resort</h3>
+          <p class="hint">Puerto Morelos · Cancún area</p>
+        </article>
+        <article class="card">
+          <p class="label">Ceremony</p>
+          <h3>Ocean Pier Pavilion</h3>
+          <p class="hint">The palapa at the end of the private jetty</p>
+        </article>
+        <article class="card">
+          <p class="label">Reception</p>
+          <h3>On the beach</h3>
+          <p class="hint">Exact stretch is chosen once we are on property</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="where">
+      <p class="sec-kicker">Where we are</p>
+      <h2>Find the resort</h2>
+      <p class="lead">Pin this place for taxis, rides, and maps — Hotel Marina El Cid Spa &amp; Beach Resort in Puerto Morelos.</p>
+      <article class="card pin-card" style="margin-bottom:12px">
+        <p class="label">Map pin</p>
+        <h3>Hotel Marina El Cid Spa &amp; Beach Resort</h3>
+        <p>Blvd. El Cid Unidad 15<br />Puerto Morelos, QR 77580<br />Mexico</p>
+        <p class="hint">20.8344639, −86.8895111</p>
+      </article>
+      <div class="map-frame">
+        <iframe
+          title="Hotel Marina El Cid Spa &amp; Beach Resort, Puerto Morelos"
+          src="https://maps.google.com/maps?q=20.8344639,-86.8895111&amp;z=16&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Marina+El+Cid+Spa+%26+Beach+Resort,+Puerto+Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+      <p class="addr">Hotel Marina El Cid Spa &amp; Beach Resort · Puerto Morelos</p>
+    </section>
+
+    <section id="property">
+      <p class="sec-kicker">On the grounds</p>
+      <h2>Property map</h2>
+      <p class="lead">Full El Cid Puerto Morelos campus — <strong>Marina El Cid</strong>, <strong>Ventus</strong>, and <strong>Ventus Ha’</strong>. Pick a restaurant or bar — we’ll drop that pin on the layout. Tap <strong>Walk in Maps</strong> for Google walking directions (Live View on phones). Turn on location so Walk starts from where you are.</p>
+
+      <p class="label" style="margin-bottom:6px">Eat</p>
+      <div class="picks" id="picks-eat" role="list"></div>
+      <p class="label" style="margin:10px 0 6px">Drink</p>
+      <div class="picks" id="picks-drink" role="list"></div>
+
+      <div class="prop-wrap">
+        <div class="prop-map" id="prop-map">
+          <div class="prop-map-tools" aria-label="Map zoom">
+            <button type="button" id="map-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" id="map-zoom-out-btn" title="Zoom out" aria-label="Zoom out">−</button>
+            <button type="button" id="map-zoom-reset" title="Full map" aria-label="Full map" style="font-size:11px;font-weight:800;letter-spacing:0.02em">FULL</button>
+          </div>
+          <div class="prop-map-stage" id="prop-map-stage">
+            <img src="assets/property-map-complex.jpg?v=2" alt="El Cid Puerto Morelos complex map — Marina, Ventus, and Ventus Ha’ — tap a pin for a restaurant or bar" width="1800" height="1379" />
+          </div>
+        </div>
+      </div>
+
+      <p class="map-zoom-bar">
+        <button type="button" class="btn btn-sm map-zoom-out-btn" id="map-zoom-out" hidden>Zoom out · full map</button>
+      </p>
+      <div class="pin-sheet" id="pin-sheet" hidden>
+        <p class="pin-name" id="pin-name"></p>
+        <p class="pin-where" id="pin-where"></p>
+        <p class="pin-dir" id="pin-dir"></p>
+        <div class="walk-row">
+          <a class="btn btn-sm" id="pin-walk" href="#" target="_blank" rel="noopener noreferrer">Walk in Maps</a>
+          <a class="btn-ghost" id="pin-open" href="#" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+          <a class="btn-ghost" id="pin-details" href="#dining">Details</a>
+        </div>
+      </div>
+
+      <p class="note">Campus layout photo from a guest-shared resort map (covers Marina + Ventus + Ventus Ha’). <strong>Pins are approximate</strong> — letters match the printed legend when shown. Walk opens Google Maps by place name (we do not invent restaurant GPS). Older Marina-only sketch kept as <a href="assets/property-map-unofficial.jpg?v=5" target="_blank" rel="noopener noreferrer">reference</a>.</p>
+
+      <div class="loc-strip">
+        <button type="button" class="btn" id="btn-geo">Show my location</button>
+        <p class="dine-meta" id="geo-status">Location is optional. If you allow it, Walk starts from your phone and a blue pin appears on the little live map.</p>
+      </div>
+      <div class="live-map" id="live-map" hidden role="img" aria-label="Live map of the resort and your location"></div>
+    </section>
+
+    <section id="dining">
+      <p class="sec-kicker">On-property dining (Marina El Cid)</p>
+      <h2>Where to eat</h2>
+      <p class="lead">Tap a restaurant for hours, reservation, and dress code (EN + ES) from Guadalupe’s restaurant PDF. Hours can change — confirm with the lobby or butler.</p>
+
+      <div class="acc" role="list">
+
+        <details class="rest" name="dining-acc" id="rest-alhambra" role="listitem">
+          <summary>
+            <h3 class="r-name">Alhambra</h3>
+            <p class="r-tag">Breakfast · Sat Mexican Fiesta · 7:00–11:30</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/alhambra.jpg" alt="Alhambra Restaurant interior" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="Alhambra Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Alhambra%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="Alhambra Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Alhambra%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="alhambra">Show on map</button>
+            </div>
+
+            <p class="label">Hours</p>
+            <p class="when"><strong>Breakfast only</strong> 7:00am – 11:30am · without reservation</p>
+            <p class="when"><strong>Dinner Saturday only</strong> — Mexican Fiesta 6:30 – 10:30pm</p>
+            <div class="chip-row">
+              <span class="chip ok">No reservation (breakfast)</span>
+              <span class="chip">Sat Mexican Fiesta</span>
+            </div>
+            <p class="es">Desayuno / Breakfast Only · Sin Reservación · Cenas sábado 6:30–10:30 · Fiesta Mexicana</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">No separate Ay Carta page found for Alhambra (buffet). See the resort’s dining overview — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://elcidvacationsclub.com/blog/riviera-maya-cuisine/" target="_blank" rel="noopener noreferrer">Resort dining page</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-hacienda" role="listitem">
+          <summary>
+            <h3 class="r-name">Hacienda Arrecife</h3>
+            <p class="r-tag">Mexican · Lunch 12:00–5:00</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/hacienda-arrecife.jpg" alt="Hacienda Arrecife Mexican Restaurant" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="Hacienda Arrecife, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hacienda%20Arrecife%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="Hacienda Arrecife, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Hacienda%20Arrecife%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="hacienda">Show on map</button>
+            </div>
+
+            <p class="label">Hours</p>
+            <p class="when"><strong>Lunch only</strong> 12:00pm – 5:00pm</p>
+            <div class="chip-row"><span class="chip">Casual dress code</span></div>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/hacienda-arrecife" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-marina" role="listitem">
+          <summary>
+            <h3 class="r-name">La Marina</h3>
+            <p class="r-tag">Seafood · Dinner 5:00–9:00 · reservation</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/la-marina.jpg" alt="La Marina Seafood Restaurant" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="La Marina Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20Marina%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="La Marina Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Marina%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="marina">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>Dinner</strong> 5:00 – 9:00pm</p>
+            <div class="chip-row"><span class="chip warn">Reservation required</span><span class="chip">Dress code</span></div>
+            <p class="es">Cena · Se requiere reservación</p>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/la-marina-cid" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-trattoria" role="listitem">
+          <summary>
+            <h3 class="r-name">Trattoria D’ Gulio</h3>
+            <p class="r-tag">Italian · Breakfast &amp; dinner · res. for dinner</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/trattoria.jpg" alt="Trattoria D’ Gulio Italian Restaurant" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="Trattoria D' Gulio, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Trattoria%20D%27%20Gulio%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="Trattoria D' Gulio, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Trattoria%20D%27%20Gulio%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="trattoria">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>Breakfast</strong> 7:30am – 11:30am</p>
+            <p class="when"><strong>Dinner</strong> 5:00 – 9:30pm · reservation required</p>
+            <div class="chip-row"><span class="chip warn">Dinner reservation required</span><span class="chip">Dress code</span></div>
+            <p class="es">Desayuno 7:30–11:30 · Cena 5–9:30 · Se requiere reservación para cena</p>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/trattoria-d-gulio" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-alcazar" role="listitem">
+          <summary>
+            <h3 class="r-name">Alcázar</h3>
+            <p class="r-tag">Mediterranean · Dinner 5:00–9:30 · reservation</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/alcazar.jpg" alt="Alcázar Mediterranean Restaurant" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="Alcázar Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Alc%C3%A1zar%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="Alcázar Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Alc%C3%A1zar%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="alcazar">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>Dinner</strong> 5:00 – 9:30pm</p>
+            <div class="chip-row"><span class="chip warn">Reservation required</span><span class="chip">Dress code</span></div>
+            <p class="es">Cena · Se requiere reservación</p>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/alcazar" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-ile" role="listitem">
+          <summary>
+            <h3 class="r-name">Ilé de France</h3>
+            <p class="r-tag">French · Formal · Dinner 5:00–9:30</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/ile-de-france.jpg" alt="Ilé de France French Restaurant" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="Ilé de France Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Il%C3%A9%20de%20France%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="Ilé de France Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Il%C3%A9%20de%20France%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="ile">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>Dinner</strong> 5:00 – 9:30pm</p>
+            <div class="chip-row"><span class="chip warn">Reservation required</span><span class="chip formal">Formal dress code</span></div>
+            <p class="es">Cena formal · Se requiere reservación</p>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta — Formal</p>
+            <p class="dress"><strong>EN</strong> — Men: long pants, formal collared / polo-style button shirt, closed shoes. Women: formal dress (or dress shorts), dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: camisa con cuello y botones tipo polo y zapatos cerrados. Mujeres: vestido formal o shorts de vestir, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/ile-de-france" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-mercado" role="listitem">
+          <summary>
+            <h3 class="r-name">Mercado de Dolores</h3>
+            <p class="r-tag">Coffee + 6 spots · 12:00–10:30 · no reservation</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/mercado.jpg" alt="Mercado de Dolores" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="Mercado de Dolores, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mercado%20de%20Dolores%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="Mercado de Dolores, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Mercado%20de%20Dolores%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="mercado">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>12:00pm – 10:30pm</strong> · reservation not required</p>
+            <div class="chip-row"><span class="chip ok">No reservation</span><span class="chip">Dress code</span></div>
+            <p class="label" style="margin-top:10px">Inside the mercado</p>
+            <div class="nested">
+              <div class="mini"><strong>Aromas Cafetería</strong> <span>· coffee</span></div>
+              <div class="mini"><strong>Maíz</strong> <span>· Mexican</span></div>
+              <div class="mini"><strong>Il Peccato</strong> <span>· Italian</span></div>
+              <div class="mini"><strong>Sea Place</strong> <span>· seafood</span></div>
+              <div class="mini"><strong>Fresko</strong> <span>· salad / healthy</span></div>
+              <div class="mini"><strong>La Crepe</strong> <span>· desserts</span></div>
+              <div class="mini"><strong>The Wok</strong> <span>· Asian</span></div>
+            </div>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Mercado is a food-court with several concepts (not one Ay Carta page). See the resort dining overview — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://elcidvacationsclub.com/blog/riviera-maya-cuisine/" target="_blank" rel="noopener noreferrer">Resort dining page</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-kobo" role="listitem">
+          <summary>
+            <h3 class="r-name">KOBO</h3>
+            <p class="r-tag">Teppanyaki · Dinner 17:00–21:30 · reservation</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/kobo.jpg" alt="KOBO Japanese / Teppanyaki" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="KOBO Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=KOBO%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="KOBO Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=KOBO%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="kobo">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>Dinner</strong> 17:00 – 21:30</p>
+            <div class="chip-row"><span class="chip warn">Reservation required</span><span class="chip">Dress code</span></div>
+            <p class="es">Cena · Se requiere reservación · Cocina japonesa / teppanyaki</p>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/restaurante-kobo" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-aakat" role="listitem">
+          <summary>
+            <h3 class="r-name">A’AKAT</h3>
+            <p class="r-tag">Ibero-American · Breakfast &amp; dinner</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <img class="thumb" src="assets/restaurant-thumbs/aakat.jpg" alt="A’AKAT open kitchen restaurant" loading="lazy" width="280" height="158" />
+            <div class="walk-row">
+              <a class="btn btn-sm js-walk" data-query="A'AKAT Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=A%27AKAT%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+              <a class="btn-ghost js-openmaps" data-query="A'AKAT Restaurant, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=A%27AKAT%20Restaurant%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+              <button type="button" class="btn-ghost js-show-on-map" data-place="aakat">Show on map</button>
+            </div>
+
+            <p class="label">Hours &amp; reservation</p>
+            <p class="when"><strong>Breakfast</strong> 7:30am – 11:00am · without reservation</p>
+            <p class="when"><strong>Dinner</strong> 17:00 – 21:30 · reservation required</p>
+            <div class="chip-row"><span class="chip ok">Breakfast — no reservation</span><span class="chip warn">Dinner reservation required</span></div>
+            <p class="es">Desayuno sin reservación · Cena con reservación · Cocina iberoamericana · open kitchen</p>
+            <p class="label" style="margin-top:10px">Dress code / Código de vestimenta</p>
+            <p class="dress"><strong>EN</strong> — Men: shirt, long pants or shorts, closed shoes. Women: cocktail-casual dresses, dress sandals. Not allowed: sleeveless shirts, beach sandals, swimsuits, sport clothing.</p>
+            <p class="es"><strong>ES</strong> — Hombres: playera, pantalón largo o shorts y zapatos cerrados. Mujeres: vestimenta casual, sandalias de vestir. No se permiten playeras sin mangas, sandalias para agua, ropa deportiva ni trajes de baño.</p>
+            <details class="menu-drop">
+              <summary>Menu</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">Live menu from the resort’s digital menu (may change). Menu from resort digital menu — hours/items can change; confirm with butler.</p>
+                <a class="btn btn-sm" href="https://app.aycarta.com/en-us/s/restaurante-aakat" target="_blank" rel="noopener noreferrer">Open full menu</a>
+              </div>
+            </details>
+</div>
+        </details>
+
+        <details class="rest" name="dining-acc" id="rest-wedding" role="listitem">
+          <summary>
+            <h3 class="r-name">Wedding dinner menu</h3>
+            <p class="r-tag">Ceremony dinner choices · not daily restaurant menus</p>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rest-body">
+            <p class="when" style="margin-top:10px">This is the <strong>ceremony dinner selection guide</strong> from Guadalupe’s Wedding Menu (Eng.) PDF — not the à-la-carte restaurant menus. Final choices go on the Wedding Form.</p>
+            <div class="menu-note">
+              <strong>Selection guidelines</strong>
+              <ul>
+                <li>Set menu for all guests — one option per course (starter, main, dessert).</li>
+                <li>If two mains are chosen, they are served alternating (guests get one at random).</li>
+                <li>Events over 40 guests may select up to three options of a dish.</li>
+                <li>Contract confirms whether the menu is three or four courses.</li>
+                <li>Dietary needs (vegetarian, vegan, gluten-free, allergies): tell the resort in advance.</li>
+              </ul>
+            </div>
+            <details class="menu-drop">
+              <summary>Wedding dinner dish options</summary>
+              <div class="menu-panel">
+                <p class="menu-hint">From the Wedding Menu PDF — selection options for our ceremony dinner, not daily restaurant menus.</p>
+                <p class="course-label">Salads</p>
+                <ul class="menu-list">
+                  <li>Caesar Salad &amp; Shrimps Brochettes — lettuce, French dressing</li>
+                  <li>Mediterranean Salad with Shrimps — sweet pepper chili, fine lettuce, tomato, mushrooms, vinaigrette</li>
+                  <li>Caprese Salad — olive oil, balsamic, grissini</li>
+                  <li>Salmon Rolls — stuffed with cream cheese and avocado</li>
+                  <li>Spinach Salad — feta cheese and croutons</li>
+                  <li>Fine Lettuce Salad with Grilled Chicken — goat cheese, tomato, cucumber, alfalfa sprouts, garlic croutons, balsamic</li>
+                </ul>
+                <p class="course-label">Soups &amp; creams</p>
+                <ul class="menu-list">
+                  <li>Tomato and Carrot Cream with Brie</li>
+                  <li>Pumpkin Cream with Grilled Shrimps</li>
+                  <li>Asparagus Cream with Goat Cheese</li>
+                  <li>Bisque of Shrimp with Choux Pastry Croutons</li>
+                  <li>Minestrone Soup with Linguini</li>
+                  <li>Wonton Soup with Shrimps and Vegetables Julienne</li>
+                  <li>Salmon Broth with Potatoes and Chard</li>
+                </ul>
+                <p class="course-label">Main dishes</p>
+                <ul class="menu-list">
+                  <li>Chicken Breast Stuffed with Crystalized Fruits — citrus sauce, duchess potato, vegetables</li>
+                  <li>Turkey Breast Filled with Cream Cheese, Shrimp &amp; Asparagus — mushrooms sauce, risotto, vegetables</li>
+                  <li>Chicken Breast Stuffed with Cured Ham and Swiss Cheese — muhammara &amp; basil sauce, potato lasagne, vegetables</li>
+                  <li>Fish Fillet Filled with Cheese and Sautéed Spinach — green pepper &amp; cream cheese sauce, shrimp risotto, asparagus</li>
+                  <li>Beef Fillet in Portobello Mushrooms Sauce — potato au gratin, peppers, asparagus</li>
+                  <li>Pork Tenderloin in Apple and Red Curry Sauce — potato lasagne, vegetables</li>
+                  <li>Beef Fillet in Roquefort Cheese Sauce — mashed potato with wonton pasta</li>
+                  <li>Sautéed Shrimps in Shiitake Mushrooms Sauce — creamy risotto, white wine, chard, asparagus</li>
+                  <li>Beef Tournedos in Red Wine and Shallot Reduction — broccoli purée, steamed vegetables</li>
+                </ul>
+                <p class="course-label">Desserts</p>
+                <ul class="menu-list">
+                  <li>Fruit Tart with Amarena Sauce</li>
+                  <li>Passion Chocolate Pump with Cappuccino Sauce</li>
+                  <li>Cheesecake with Baileys Cream &amp; Passion Fruit Sauce</li>
+                  <li>Pistachio Gioconda with Hazelnut Mousse &amp; Almond Crumble</li>
+                  <li>Apple Tart with Streusel, Brandy and Cinnamon Sauce</li>
+                  <li>Napoleon Cake with Raspberry Sauce</li>
+                </ul>
+              </div>
+            </details>
+            <p class="es">Menú de cena de boda (guía de selección) · Selecciones finales en el Wedding Form.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <p class="sec-kicker" style="margin-top:20px">A few bars</p>
+      <h2 style="font-size:22px">If you want a drink</h2>
+      <div class="bars" style="margin-top:10px">
+        <div class="bar">
+          <div class="bar-name">Scaramanga Beach Bar</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Scaramanga Beach Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Scaramanga%20Beach%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Scaramanga Beach Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Scaramanga%20Beach%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="scaramanga">Show on map</button>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-name">Lobby Bar</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Lobby Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lobby%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Lobby Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Lobby%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="lobbybar">Show on map</button>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-name">Congo Bar</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Congo Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Congo%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Congo Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Congo%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="congo">Show on map</button>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-name">Swim-Up Bar</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Swim-Up Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Swim-Up%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Swim-Up Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Swim-Up%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="swimup">Show on map</button>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-name">Jacuzzi Bar – Silent Zone</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Jacuzzi Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jacuzzi%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Jacuzzi Bar, Hotel Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Jacuzzi%20Bar%2C%20Hotel%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="jacuzzi">Show on map</button>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-name">Waves · Ventus Ha’</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Waves Bar, Ventus Ha Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Waves%20Bar%2C%20Ventus%20Ha%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Waves Bar, Ventus Ha Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Waves%20Bar%2C%20Ventus%20Ha%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="waves">Show on map</button>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-name">RUF / Na Ha rooftop · Ventus Ha’</div>
+          <div class="walk-row">
+            <a class="btn btn-sm js-walk" data-query="Na Ha Rooftop Bar, Ventus Ha Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/dir/?api=1&amp;destination=Na%20Ha%20Rooftop%20Bar%2C%20Ventus%20Ha%20Marina%20El%20Cid%2C%20Puerto%20Morelos&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk there</a>
+            <a class="btn-ghost js-openmaps" data-query="Na Ha Rooftop Bar, Ventus Ha Marina El Cid, Puerto Morelos" href="https://www.google.com/maps/search/?api=1&amp;query=Na%20Ha%20Rooftop%20Bar%2C%20Ventus%20Ha%20Marina%20El%20Cid%2C%20Puerto%20Morelos" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" class="btn-ghost js-show-on-map" data-place="ruf">Show on map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div><!-- /panel-main -->
+
+    <div id="panel-guests" class="view-panel" role="tabpanel" aria-labelledby="tab-guests" hidden>
+      <section id="guests">
+        <p class="sec-kicker">Who’s coming</p>
+        <h2>Guest list</h2>
+        <p class="lead">About 27 of us, by travel group.</p>
+        <p class="draft-note">Draft — confirm spellings with Mike/Erica. Names may still get small tweaks.</p>
+
+        <article class="guest-group">
+          <p class="g-num">Group 1</p>
+          <h3>Core</h3>
+          <div class="guest-chips">
+            <span>Ethan</span><span>Mike</span><span>Erica</span><span>Savanah</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 2</p>
+          <h3>Amy’s group</h3>
+          <div class="guest-chips">
+            <span>Shayelin</span><span>Aurora</span><span>Aiden</span><span>Amy</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 3</p>
+          <h3>Lindsey’s group</h3>
+          <div class="guest-chips">
+            <span>Everlee</span><span>Garrett</span><span>Lindsey</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 4</p>
+          <h3>Marge’s group</h3>
+          <div class="guest-chips">
+            <span>Miley</span><span>Mason</span><span>Michael</span><span>Marge</span><span>Vern</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 5</p>
+          <h3>Sandy &amp; Dennis</h3>
+          <div class="guest-chips">
+            <span>Sandy</span><span>Dennis</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 6</p>
+          <h3>Regina’s crew</h3>
+          <div class="guest-chips">
+            <span>Regina</span><span>Cece</span><span>Selah</span><span>Jordan</span><span>Mia</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 7</p>
+          <h3>Brian &amp; Jayquellen</h3>
+          <div class="guest-chips">
+            <span>Brian</span><span>Jayquellen</span>
+          </div>
+        </article>
+        <article class="guest-group">
+          <p class="g-num">Group 8</p>
+          <h3>Angie &amp; Lynlee</h3>
+          <div class="guest-chips">
+            <span>Angie</span><span>Lynlee</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="arrivals">
+        <p class="sec-kicker subhead-split">Getting there</p>
+        <h2>Arrivals &amp; departures</h2>
+        <p class="lead">Provisional — times and bookings still shifting. No flight numbers yet.</p>
+        <p class="draft-note">Provisional schedule. Unknowns marked clearly. Do not treat as final.</p>
+
+        <article class="arrive-card">
+          <p class="a-who">Ethan, Mike, Erica, Savanah</p>
+          <p class="a-row"><span class="tag">In</span><span>Sat Dec 12 · ~3:00&nbsp;pm · Cancún</span></p>
+          <p class="a-row"><span class="tag out">Out</span><span>Sun Dec 20 · ~5:09&nbsp;pm</span></p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Shayelin, Aurora, Aiden, Amy</p>
+          <p class="a-row"><span class="tag">In</span><span>Sat Dec 12 · ~3:00&nbsp;pm · Cancún</span></p>
+          <p class="a-row"><span class="tag">Out</span><span>Sun Dec 20 · ~5:09&nbsp;pm</span></p>
+          <p class="a-note">Same resort arrive/depart window as Mike &amp; Erica’s group — kept as their own travel party.</p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Everlee, Garrett, Lindsey</p>
+          <p class="a-row"><span class="tag">In</span><span>Mon Dec 14 · ~11:00&nbsp;am <em>(provisional)</em></span></p>
+          <p class="a-row"><span class="tag out">Out</span><span>Sun Dec 20 · ~11:00&nbsp;am <em>(provisional)</em></span></p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Miley, Mason, Michael, Marge, Vern</p>
+          <p class="a-row"><span class="tag">In</span><span>Mon Dec 14 · ~11:00&nbsp;am <em>(provisional)</em></span></p>
+          <p class="a-row"><span class="tag out">Out</span><span>Sun Dec 20 · ~11:00&nbsp;am <em>(provisional)</em></span></p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Sandy &amp; Dennis</p>
+          <p class="a-row"><span class="tag">In</span><span>Wed Dec 16 · 3:05&nbsp;pm · Cancún</span></p>
+          <p class="a-row"><span class="tag out">Out</span><span>Sun Dec 20 · 1:22&nbsp;pm</span></p>
+          <p class="a-meta">Booked. No flight numbers listed.</p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Regina, Cece, Selah, Jordan, Mia</p>
+          <p class="a-row"><span class="tag">In</span><span>Booked · arrival time TBD</span></p>
+          <p class="a-meta">Departure TBD.</p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Brian &amp; Jayquellen</p>
+          <p class="a-row"><span class="tag">In</span><span>Thu Dec 17 · Dallas ~5:00&nbsp;am → Cancún ~9:30&nbsp;am</span></p>
+          <p class="a-row"><span class="tag out">Out</span><span>Sun Dec 20</span></p>
+          <p class="a-meta">Departure time TBD. No flight numbers listed.</p>
+        </article>
+        <article class="arrive-card">
+          <p class="a-who">Angie &amp; Lynlee</p>
+          <p class="a-row"><span class="tag">In</span><span>Thu Dec 17 · same wave as Brian &amp; Jayquellen (~Dallas 5am → Cancún ~9:30am)</span></p>
+          <p class="a-row"><span class="tag out">Out</span><span>Sat Dec 19</span></p>
+          <p class="a-meta">Departure time TBD. No flight numbers listed.</p>
+        </article>
+      </section>
+    </div><!-- /panel-guests -->
+
+    <div id="panel-times" class="view-panel" role="tabpanel" aria-labelledby="tab-times" hidden>
+      <section id="event-times">
+        <p class="sec-kicker">Schedule</p>
+        <h2>Event times</h2>
+        <p class="lead">Event-day times are set from our Wedding Form with the hotel. Night-before dinners are still being finalized.</p>
+        <p class="draft-note">Provisional where marked. Restaurant names and some clock times are placeholders until Mike fills them in.</p>
+
+        <article class="arrive-card">
+          <p class="label">Night before · Thu Dec 17</p>
+          <p class="a-who">His &amp; hers dinners</p>
+          <p class="a-row"><span class="tag open">Guys</span><span>Restaurant TBD · time TBD</span></p>
+          <p class="a-row"><span class="tag open">Hers</span><span>Restaurant TBD · time TBD</span></p>
+          <p class="a-meta">Vow-renewal night-before dinners (not a big party). Package allows a rehearsal dinner for up to 10 people at 6:00 or 7:00&nbsp;PM — restaurant and exact seating not locked yet. Mike will fill restaurant + time.</p>
+        </article>
+
+        <article class="arrive-card">
+          <p class="label">Day of · Fri Dec 18</p>
+          <p class="a-who">Ceremony</p>
+          <p class="a-row"><span class="tag">Where</span><span>Ocean Pier Pavilion (the jetty)</span></p>
+          <p class="a-row"><span class="tag">When</span><span>5:00&nbsp;PM · guests seated 4:30–4:45&nbsp;PM</span></p>
+          <p class="a-meta">Symbolic ceremony. Wear notes are on the Main tab (Basics).</p>
+        </article>
+
+        <article class="arrive-card">
+          <p class="label">Day of · Fri Dec 18</p>
+          <p class="a-who">Reception</p>
+          <p class="a-row"><span class="tag">Where</span><span>On the beach</span></p>
+          <p class="a-row"><span class="tag">When</span><span>Dinner 6:30&nbsp;PM · ends around 10:30&nbsp;PM</span></p>
+          <p class="a-meta">Beach photos 5:30–6:30&nbsp;PM right after the ceremony. Exact beach spot is chosen once we are on property.</p>
+        </article>
+
+        <article class="arrive-card">
+          <p class="label">Day of · Fri Dec 18</p>
+          <p class="a-who">Timeline</p>
+          <p class="a-row"><span class="tag">3:30 PM</span><span>First Look photos (Erica &amp; Mike)</span></p>
+          <p class="a-row"><span class="tag">4:30 PM</span><span>Guests seated at the jetty</span></p>
+          <p class="a-row"><span class="tag">5:00 PM</span><span>Ceremony</span></p>
+          <p class="a-row"><span class="tag">5:30 PM</span><span>Photos on the beach</span></p>
+          <p class="a-row"><span class="tag">6:30 PM</span><span>Reception dinner on the beach</span></p>
+          <p class="a-row"><span class="tag">10:30 PM</span><span>End</span></p>
+        </article>
+      </section>
+    </div><!-- /panel-times -->
+
+    <footer>
+      <p class="sig">See you there</p>
+      <p>Erica &amp; Mike Freeman<br />December 18, 2026 · Puerto Morelos</p>
+      <p class="tiny">A private note for our people — not a public invitation page.</p>
+    </footer>
+  </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  var RESORT = { lat: 20.8344639, lng: -86.8895111 };
+  var RESORT_QUERY = "Hotel Marina El Cid Spa & Beach Resort, Puerto Morelos";
+  var origin = null;
+  var selected = null;
+  var liveMap = null;
+  var youMarker = null;
+
+  var PLACES = {
+    alhambra:  { id: "alhambra",  name: "Alhambra",          short: "Alhambra",   kind: "eat",   letter: "H", x: 54.5, y: 51.5, where: "Marina · main building / lobby area", details: "rest-alhambra",  query: "Alhambra Restaurant, Hotel Marina El Cid, Puerto Morelos" },
+    alcazar:   { id: "alcazar",   name: "Alcázar",           short: "Alcázar",    kind: "eat",   letter: "G", x: 52.0, y: 49.5, where: "Marina · main building · near Alhambra", details: "rest-alcazar", query: "Alcázar Restaurant, Hotel Marina El Cid, Puerto Morelos" },
+    hacienda:  { id: "hacienda",  name: "Hacienda Arrecife", short: "Hacienda",   kind: "eat",   letter: "I", x: 48.0, y: 66.0, where: "Marina · by the main pool", details: "rest-hacienda", query: "Hacienda Arrecife, Hotel Marina El Cid, Puerto Morelos" },
+    marina:    { id: "marina",    name: "La Marina",         short: "La Marina",  kind: "eat",   letter: "L", x: 26.0, y: 74.0, where: "Marina docks · far left", details: "rest-marina", query: "La Marina Restaurant, Hotel Marina El Cid, Puerto Morelos" },
+    trattoria: { id: "trattoria", name: "Trattoria D’ Gulio",short: "Trattoria",  kind: "eat",   letter: "N", x: 65.5, y: 55.0, where: "Between Marina & Ventus · near bldg 10–11", details: "rest-trattoria", query: "Trattoria D' Gulio, Hotel Marina El Cid, Puerto Morelos" },
+    ile:       { id: "ile",       name: "Ilé de France",     short: "Ilé",        kind: "eat",   letter: "Q", x: 80.0, y: 48.0, where: "Ventus · near buildings 24–25", details: "rest-ile", query: "Ilé de France Restaurant, Hotel Marina El Cid, Puerto Morelos" },
+    mercado:   { id: "mercado",   name: "Mercado de Dolores",short: "Mercado",    kind: "eat",   letter: "R", x: 76.0, y: 58.5, where: "Ventus · near buildings 21–22 (R/S on map)", details: "rest-mercado", query: "Mercado de Dolores, Hotel Marina El Cid, Puerto Morelos" },
+    kobo:      { id: "kobo",      name: "KOBO",              short: "KOBO",       kind: "eat",   letter: "U", x: 55.0, y: 10.5, where: "Ventus Ha’ · KOBO / A’AKAT building", details: "rest-kobo", query: "KOBO Restaurant, Hotel Marina El Cid, Puerto Morelos" },
+    aakat:     { id: "aakat",     name: "A’AKAT",            short: "A’AKAT",     kind: "eat",   letter: "T", x: 62.5, y: 10.5, where: "Ventus Ha’ · next to KOBO", details: "rest-aakat", query: "A'AKAT Restaurant, Hotel Marina El Cid, Puerto Morelos" },
+    scaramanga:{ id: "scaramanga",name: "Scaramanga Beach Bar", short: "Scaramanga", kind: "drink", letter: "M", x: 35.0, y: 69.5, where: "Marina · beach", details: "", query: "Scaramanga Beach Bar, Hotel Marina El Cid, Puerto Morelos" },
+    lobbybar:  { id: "lobbybar",  name: "Lobby Bar",         short: "Lobby Bar",  kind: "drink", letter: "A", x: 54.0, y: 47.5, where: "Marina · lobby (service pin A)", details: "", query: "Lobby Bar, Hotel Marina El Cid, Puerto Morelos" },
+    congo:     { id: "congo",     name: "Congo Bar",         short: "Congo",      kind: "drink", letter: "K", x: 42.0, y: 60.0, where: "Marina · pool deck", details: "", query: "Congo Bar, Hotel Marina El Cid, Puerto Morelos" },
+    swimup:    { id: "swimup",    name: "Swim-Up / Wet Bar", short: "Swim-Up",    kind: "drink", letter: "J", x: 50.0, y: 67.5, where: "Marina · in the main pool", details: "", query: "Swim-Up Bar, Hotel Marina El Cid, Puerto Morelos" },
+    jacuzzi:   { id: "jacuzzi",   name: "Jacuzzi Bar",       short: "Jacuzzi",    kind: "drink", letter: "",  x: 46.0, y: 72.0, where: "Marina · beach / silent zone (icon on map)", details: "", query: "Jacuzzi Bar, Hotel Marina El Cid, Puerto Morelos" },
+    waves:     { id: "waves",     name: "Waves",             short: "Waves",      kind: "drink", letter: "X", x: 52.5, y: 24.5, where: "Ventus Ha’ · Waves lounge", details: "", query: "Waves Bar, Ventus Ha Marina El Cid, Puerto Morelos" },
+    ruf:       { id: "ruf",       name: "RUF / Na Ha rooftop", short: "RUF / Na Ha", kind: "drink", letter: "V", x: 84.0, y: 16.0, where: "Ventus Ha’ · building 28 rooftop (RUF 6º on map)", details: "", query: "Na Ha Rooftop Bar, Ventus Ha Marina El Cid, Puerto Morelos" }
+  };
+
+  function walkUrl(query) {
+    var u = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(query) + "&travelmode=walking";
+    if (origin) u += "&origin=" + origin.lat + "," + origin.lng;
+    return u;
+  }
+  function searchUrl(query) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  }
+  function haversine(a, b) {
+    var R = 6371000;
+    var dLat = (b.lat - a.lat) * Math.PI / 180;
+    var dLng = (b.lng - a.lng) * Math.PI / 180;
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+    var h = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(la1)*Math.cos(la2)*Math.sin(dLng/2)*Math.sin(dLng/2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function bearing(from, to) {
+    var φ1 = from.lat * Math.PI/180, φ2 = to.lat * Math.PI/180;
+    var Δλ = (to.lng - from.lng) * Math.PI/180;
+    var y = Math.sin(Δλ) * Math.cos(φ2);
+    var x = Math.cos(φ1)*Math.sin(φ2) - Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
+    var deg = (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
+    var dirs = ["north","northeast","east","southeast","south","southwest","west","northwest"];
+    return dirs[Math.round(deg / 45) % 8];
+  }
+  function refreshWalkHrefs() {
+    document.querySelectorAll(".js-walk").forEach(function (a) {
+      if (a.getAttribute("data-query")) a.href = walkUrl(a.getAttribute("data-query"));
+    });
+    document.querySelectorAll(".js-openmaps").forEach(function (a) {
+      if (a.getAttribute("data-query")) a.href = searchUrl(a.getAttribute("data-query"));
+    });
+    if (selected) {
+      document.getElementById("pin-walk").href = walkUrl(selected.query);
+      document.getElementById("pin-open").href = searchUrl(selected.query);
+    }
+  }
+  function directionCopy(place) {
+    var bits = [];
+    bits.push(place.where + ".");
+    if (origin) {
+      var m = haversine(origin, RESORT);
+      if (m < 400) {
+        bits.push("You’re on or right next to the resort — Walk uses your phone as the start.");
+      } else if (m < 2500) {
+        bits.push("You’re about " + Math.round(m/50)*50 + " m " + bearing(origin, RESORT) + " of the lobby pin. Walk starts from you.");
+      } else {
+        bits.push("The resort is roughly " + bearing(origin, RESORT) + " of you. Walk opens Google Maps from your position to this place name.");
+      }
+    } else {
+      bits.push("Turn on location so Walk starts from you — or just tap Walk and Google Maps will ask.");
+    }
+    return bits.join(" ");
+  }
+
+  var mapScale = 1;
+  var mapFocus = null; // {x,y} percent when focusing a pin
+  var mapTx = 0;
+  var mapTy = 0;
+
+  function applyMapTransform() {
+    if (!stageEl || !mapEl) return;
+    if (mapScale <= 1.001 && !mapFocus) {
+      mapTx = 0;
+      mapTy = 0;
+      mapEl.classList.remove("is-zoomed");
+      mapEl.classList.remove("is-panning");
+      stageEl.style.transform = "";
+      stageEl.style.transformOrigin = "center center";
+    } else {
+      mapEl.classList.add("is-zoomed");
+      if (mapFocus) {
+        stageEl.style.transformOrigin = mapFocus.x + "% " + mapFocus.y + "%";
+      } else {
+        stageEl.style.transformOrigin = "center center";
+      }
+      stageEl.style.transform = "translate(" + mapTx + "px," + mapTy + "px) scale(" + mapScale + ")";
+    }
+    var zin = document.getElementById("map-zoom-in");
+    var zout = document.getElementById("map-zoom-out-btn");
+    var zfull = document.getElementById("map-zoom-reset");
+    var legacy = document.getElementById("map-zoom-out");
+    if (zin) zin.disabled = mapScale >= 2.2;
+    if (zout) zout.disabled = mapScale <= 1.001;
+    if (zfull) zfull.disabled = mapScale <= 1.001 && !mapFocus && mapTx === 0 && mapTy === 0;
+    if (legacy) legacy.hidden = mapScale <= 1.001;
+  }
+
+  function resetMapZoom() {
+    mapScale = 1;
+    mapFocus = null;
+    mapTx = 0;
+    mapTy = 0;
+    applyMapTransform();
+  }
+
+  function zoomToPlace(place) {
+    if (!stageEl || !mapEl) return;
+    if (!place || place.x == null || place.y == null) {
+      resetMapZoom();
+      return;
+    }
+    // Mild focus only — user can +/- from on-map controls
+    mapFocus = { x: place.x, y: place.y };
+    mapTx = 0;
+    mapTy = 0;
+    if (mapScale < 1.15) mapScale = 1.15;
+    applyMapTransform();
+  }
+
+  function bumpMapZoom(delta) {
+    mapScale = Math.max(1, Math.min(2.2, Math.round((mapScale + delta) * 100) / 100));
+    if (mapScale === 1) {
+      mapFocus = null;
+      mapTx = 0;
+      mapTy = 0;
+    }
+    applyMapTransform();
+  }
+
+  function selectPlace(id, scrollMap) {
+    var place = PLACES[id];
+    if (!place) return;
+    selected = place;
+    document.querySelectorAll(".hotspot").forEach(function (el) {
+      el.classList.toggle("is-on", el.getAttribute("data-place") === id);
+    });
+    document.querySelectorAll(".pick").forEach(function (el) {
+      el.classList.toggle("is-on", el.getAttribute("data-place") === id);
+    });
+    var sheet = document.getElementById("pin-sheet");
+    sheet.hidden = false;
+    document.getElementById("pin-name").textContent = place.name;
+    document.getElementById("pin-where").textContent = place.letter ? ("Pin " + place.letter + " · " + place.where) : place.where;
+    document.getElementById("pin-dir").textContent = directionCopy(place);
+    document.getElementById("pin-walk").href = walkUrl(place.query);
+    document.getElementById("pin-open").href = searchUrl(place.query);
+    var det = document.getElementById("pin-details");
+    if (place.details) {
+      det.hidden = false;
+      det.href = "#" + place.details;
+    } else {
+      det.hidden = true;
+    }
+    zoomToPlace(place);
+    if (scrollMap) {
+      document.getElementById("property").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  function openDetails(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  var mapEl = document.getElementById("prop-map");
+  var stageEl = document.getElementById("prop-map-stage");
+  var eatBox = document.getElementById("picks-eat");
+  var drinkBox = document.getElementById("picks-drink");
+  Object.keys(PLACES).forEach(function (id) {
+    var place = PLACES[id];
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "pick" + (place.kind === "drink" ? " drink" : "");
+    chip.setAttribute("data-place", id);
+    chip.textContent = place.short;
+    chip.addEventListener("click", function () { selectPlace(id, false); });
+    (place.kind === "drink" ? drinkBox : eatBox).appendChild(chip);
+
+    if (place.x != null && place.y != null) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hotspot" + (place.kind === "drink" ? " bar-pin" : "");
+      btn.setAttribute("data-place", id);
+      btn.style.left = place.x + "%";
+      btn.style.top = place.y + "%";
+      btn.textContent = place.letter || "•";
+      btn.setAttribute("aria-label", place.name);
+      btn.addEventListener("click", function () { selectPlace(id, false); });
+      stageEl.appendChild(btn);
+    }
+  });
+
+  document.getElementById("pin-details").addEventListener("click", function (e) {
+    if (!selected || !selected.details) return;
+    e.preventDefault();
+    openDetails(selected.details);
+  });
+
+
+  // One-open accordion for restaurant cards (name= covers modern browsers; this covers all)
+  document.querySelectorAll("details.rest").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      document.querySelectorAll("details.rest").forEach(function (other) {
+        if (other !== d) other.open = false;
+      });
+    });
+  });
+
+  var zoomOutBtn = document.getElementById("map-zoom-out");
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener("click", function () { resetMapZoom(); });
+  }
+  var mapZoomIn = document.getElementById("map-zoom-in");
+  var mapZoomOutBtn = document.getElementById("map-zoom-out-btn");
+  var mapZoomReset = document.getElementById("map-zoom-reset");
+  if (mapZoomIn) mapZoomIn.addEventListener("click", function () { bumpMapZoom(0.2); });
+  if (mapZoomOutBtn) mapZoomOutBtn.addEventListener("click", function () { bumpMapZoom(-0.2); });
+  if (mapZoomReset) mapZoomReset.addEventListener("click", function () { resetMapZoom(); });
+  applyMapTransform();
+
+  // Pan when zoomed (pointer + touch). Threshold so hotspots still click.
+  (function setupMapPan() {
+    if (!mapEl || !stageEl) return;
+    var PAN_THRESHOLD = 6;
+    var dragging = false;
+    var armed = false;
+    var startedOnHotspot = false;
+    var startX = 0, startY = 0;
+    var origTx = 0, origTy = 0;
+    var activeId = null;
+
+    function pointFromEvent(e) {
+      if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      if (e.changedTouches && e.changedTouches.length) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function onDown(e) {
+      if (mapScale <= 1.001) return;
+      if (e.target && e.target.closest && e.target.closest(".prop-map-tools")) return;
+      // Mouse: left button only
+      if (e.type === "pointerdown" && e.pointerType === "mouse" && e.button !== 0) return;
+      var t = e.target;
+      startedOnHotspot = !!(t && t.closest && t.closest(".hotspot"));
+      var p = pointFromEvent(e);
+      armed = true;
+      dragging = false;
+      startX = p.x;
+      startY = p.y;
+      origTx = mapTx;
+      origTy = mapTy;
+      activeId = e.pointerId != null ? e.pointerId : null;
+      if (e.pointerId != null && mapEl.setPointerCapture) {
+        try { mapEl.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+
+    function onMove(e) {
+      if (!armed) return;
+      if (activeId != null && e.pointerId != null && e.pointerId !== activeId) return;
+      if (mapScale <= 1.001) return;
+      var p = pointFromEvent(e);
+      var dx = p.x - startX;
+      var dy = p.y - startY;
+      if (!dragging) {
+        if (Math.sqrt(dx * dx + dy * dy) < PAN_THRESHOLD) return;
+        if (startedOnHotspot) {
+          // Still allow pan if user clearly drags off a pin
+        }
+        dragging = true;
+        mapEl.classList.add("is-panning");
+      }
+      e.preventDefault();
+      mapTx = origTx + dx;
+      mapTy = origTy + dy;
+      applyMapTransform();
+    }
+
+    function onUp(e) {
+      if (!armed) return;
+      if (activeId != null && e.pointerId != null && e.pointerId !== activeId) return;
+      armed = false;
+      activeId = null;
+      if (dragging) {
+        dragging = false;
+        mapEl.classList.remove("is-panning");
+        // Suppress the click that would fire after a drag
+        var swallow = function (ev) {
+          ev.stopPropagation();
+          ev.preventDefault();
+          mapEl.removeEventListener("click", swallow, true);
+        };
+        mapEl.addEventListener("click", swallow, true);
+        setTimeout(function () { mapEl.removeEventListener("click", swallow, true); }, 0);
+      }
+    }
+
+    // Prefer Pointer Events; also bind touch for older iOS
+    if (window.PointerEvent) {
+      mapEl.addEventListener("pointerdown", onDown);
+      mapEl.addEventListener("pointermove", onMove);
+      mapEl.addEventListener("pointerup", onUp);
+      mapEl.addEventListener("pointercancel", onUp);
+    } else {
+      mapEl.addEventListener("mousedown", onDown);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+      mapEl.addEventListener("touchstart", onDown, { passive: true });
+      mapEl.addEventListener("touchmove", onMove, { passive: false });
+      mapEl.addEventListener("touchend", onUp);
+      mapEl.addEventListener("touchcancel", onUp);
+    }
+  })();
+
+  document.querySelectorAll(".js-show-on-map").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectPlace(btn.getAttribute("data-place"), true);
+    });
+  });
+
+  function ensureLiveMap() {
+    var box = document.getElementById("live-map");
+    box.hidden = false;
+    if (liveMap) {
+      liveMap.invalidateSize();
+      return liveMap;
+    }
+    if (typeof L === "undefined") return null;
+    liveMap = L.map("live-map", { scrollWheelZoom: false, attributionControl: true }).setView([RESORT.lat, RESORT.lng], 16);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(liveMap);
+    L.marker([RESORT.lat, RESORT.lng]).addTo(liveMap).bindPopup("Hotel Marina El Cid");
+    return liveMap;
+  }
+  function showYouOnLiveMap() {
+    var map = ensureLiveMap();
+    if (!map || !origin) return;
+    if (youMarker) {
+      youMarker.setLatLng([origin.lat, origin.lng]);
+    } else {
+      var icon = L.divIcon({
+        className: "",
+        html: '<div style="width:16px;height:16px;border-radius:99px;background:#2a7ade;border:3px solid #fff;box-shadow:0 0 0 4px rgba(42,122,222,0.28)"></div>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+      youMarker = L.marker([origin.lat, origin.lng], { icon: icon, title: "You" }).addTo(map);
+    }
+    var bounds = L.latLngBounds([[RESORT.lat, RESORT.lng], [origin.lat, origin.lng]]);
+    map.fitBounds(bounds.pad(0.35), { maxZoom: 17 });
+  }
+
+  document.getElementById("btn-geo").addEventListener("click", function () {
+    var status = document.getElementById("geo-status");
+    if (!navigator.geolocation) {
+      status.textContent = "This phone or browser can’t share location. Walk still opens Google Maps.";
+      return;
+    }
+    status.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      origin = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      var m = haversine(origin, RESORT);
+      var lat = origin.lat.toFixed(4);
+      var lng = origin.lng.toFixed(4);
+      if (m < 400) {
+        status.textContent = "You’re near the resort · " + lat + ", " + lng + " · Walk will start from here.";
+      } else if (m < 8000) {
+        status.textContent = "Location on · " + lat + ", " + lng + " · about " + (m/1000).toFixed(1) + " km from the lobby pin. Walk starts from you.";
+      } else {
+        status.textContent = "Location saved · " + lat + ", " + lng + " · Walk will still start from your phone.";
+      }
+      refreshWalkHrefs();
+      showYouOnLiveMap();
+      if (selected) document.getElementById("pin-dir").textContent = directionCopy(selected);
+    }, function () {
+      status.textContent = "Couldn’t get location. You can still tap Walk — Google Maps will use your phone if you allow it there.";
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  });
+})();
+</script>
+<script>
+  (function () {
+    var back = document.getElementById("nav-back");
+    var fwd = document.getElementById("nav-forward");
+    if (!back || !fwd) return;
+    back.addEventListener("click", function () {
+      if (window.history.length > 1) window.history.back();
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    fwd.addEventListener("click", function () { window.history.forward(); });
+  })();
+
+  (function () {
+    var tabMain = document.getElementById("tab-main");
+    var tabGuests = document.getElementById("tab-guests");
+    var tabTimes = document.getElementById("tab-times");
+    var panelMain = document.getElementById("panel-main");
+    var panelGuests = document.getElementById("panel-guests");
+    var panelTimes = document.getElementById("panel-times");
+    if (!tabMain || !tabGuests || !tabTimes || !panelMain || !panelGuests || !panelTimes) return;
+
+    var tabs = [
+      { id: "main", tab: tabMain, panel: panelMain, hash: "#main" },
+      { id: "guests", tab: tabGuests, panel: panelGuests, hash: "#guests" },
+      { id: "times", tab: tabTimes, panel: panelTimes, hash: "#times" }
+    ];
+
+    function normalizeHash(h) {
+      h = (h || "").replace(/^#/, "").toLowerCase();
+      if (h === "guests" || h === "arrivals" || h === "guests-arrivals") return "guests";
+      if (h === "times" || h === "event-times" || h === "schedule" || h === "events") return "times";
+      if (h === "weekend" || h === "main" || h === "") return "main";
+      if (h === "basics" || h === "where" || h === "property" || h === "dining") return "main";
+      return "main";
+    }
+
+    function showView(view, push) {
+      var active = null;
+      tabs.forEach(function (t) {
+        var on = t.id === view;
+        t.panel.hidden = !on;
+        t.tab.classList.toggle("is-on", on);
+        t.tab.setAttribute("aria-selected", on ? "true" : "false");
+        if (on) active = t;
+      });
+      if (!active) return;
+      var hash = active.hash;
+      if (push) {
+        if (location.hash !== hash) {
+          try { history.pushState({ view: view }, "", hash); }
+          catch (err) { location.hash = hash; }
+        }
+      } else {
+        var cur = (location.hash || "").toLowerCase();
+        if (view === "guests" || view === "times" || cur === "#guests" || cur === "#arrivals" || cur === "#times" || cur === "#event-times" || cur === "#weekend") {
+          if (location.hash !== hash) {
+            try { history.replaceState({ view: view }, "", hash); }
+            catch (err) {}
+          }
+        }
+      }
+      if (view === "guests") {
+        var target = (location.hash || "").toLowerCase();
+        var el = target === "#arrivals" ? document.getElementById("arrivals") : document.getElementById("guests");
+        if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+      } else if (view === "times") {
+        var te = document.getElementById("event-times");
+        if (te) setTimeout(function () { window.scrollTo({ top: 0, behavior: "smooth" }); }, 20);
+      } else {
+        /* Keep section pills (#basics/#where/#property/#dining) — do not yank to top */
+        var mh = (location.hash || "").toLowerCase();
+        if (/^#(basics|where|property|dining)$/.test(mh)) {
+          var sec = document.getElementById(mh.slice(1));
+          if (sec) setTimeout(function () { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+        } else if (push) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    }
+
+    tabMain.addEventListener("click", function () { showView("main", true); });
+    tabGuests.addEventListener("click", function () { showView("guests", true); });
+    tabTimes.addEventListener("click", function () { showView("times", true); });
+
+    window.addEventListener("popstate", function () {
+      showView(normalizeHash(location.hash), false);
+    });
+    window.addEventListener("hashchange", function () {
+      showView(normalizeHash(location.hash), false);
+    });
+
+    var initial = normalizeHash(location.hash);
+    showView(initial, false);
+    if (initial === "main" && location.hash && /^#(basics|where|property|dining)$/i.test(location.hash)) {
+      var sec = document.getElementById(location.hash.slice(1));
+      if (sec) setTimeout(function () { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
+  })();
+</script>
+<script src="assets/photo-fab.js"></script>
+</body>
+</html>
