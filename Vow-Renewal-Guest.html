@@ -792,6 +792,28 @@
   }
   .view-panel[hidden] { display: none !important; }
 
+  /* Prominent Picture Order link */
+  .picture-order-top {
+    display: block;
+    margin: 10px 14px 4px;
+    padding: 13px 16px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    background: #b88996;
+    border: 2px solid #b8a07a;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(61,51,54,.18);
+  }
+  nav a.picture-order-link {
+    color: #fff;
+    background: #b88996;
+    border-color: #b8a07a;
+  }
+
+
   /* Guests & arrivals */
   .draft-note {
     background: #fff8ee;
@@ -913,6 +935,8 @@
       <button type="button" role="tab" id="tab-times" aria-controls="panel-times" aria-selected="false">Event times</button>
     </div>
 
+    <a class="picture-order-top" href="picture-order.html">Picture Order for today</a>
+
     <div id="panel-main" class="view-panel" role="tabpanel" aria-labelledby="tab-main">
     <header class="hero">
       <img src="assets/hero-vow-renewal.jpg" alt="Erica and Mike Freeman with family on the beach" />
@@ -925,6 +949,7 @@
     </header>
 
     <nav aria-label="On this page">
+      <a class="picture-order-link" href="picture-order.html">Picture order</a>
       <a href="#basics">Basics</a>
       <a href="#where">Where we are</a>
       <a href="#property">Property map</a>

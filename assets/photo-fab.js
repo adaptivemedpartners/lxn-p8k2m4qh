@@ -16,7 +16,7 @@ var css=".vfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var b=document.createElement("button");b.className="vfab";b.type="button";
 var m=document.createElement("div");m.className="vfab-menu";
-m.innerHTML='<a href="photos.html" data-m="cam">📸 Take photos</a><a href="photos.html?view=gallery#gallery" data-m="gal">🖼 See &amp; Download photos</a>';
+m.innerHTML='<a href="picture-order.html" data-m="order">📋 Picture Order</a><a href="photos.html" data-m="cam">📸 Take photos</a><a href="photos.html?view=gallery#gallery" data-m="gal">🖼 See &amp; Download photos</a>';
 var gl=document.createElement("div");gl.className="vfab-glow";gl.setAttribute("aria-hidden","true");document.body.appendChild(gl);document.body.appendChild(m);document.body.appendChild(b);
 function camOn(){var v=document.getElementById("camView");return v&&!v.hidden}
 function label(){if(onPhotos){var c=camOn();b.textContent=c?"🖼":"📸";b.setAttribute("aria-label",c?"See & download photos":"Take photos");b.title=b.getAttribute("aria-label")}else{b.textContent=m.classList.contains("show")?"✕":"📷";b.setAttribute("aria-label","Photos menu");b.title="Photos"}}
